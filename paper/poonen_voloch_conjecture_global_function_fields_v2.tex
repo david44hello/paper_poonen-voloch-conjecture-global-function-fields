@@ -43,6 +43,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -68,15 +69,17 @@ every positive integer suffices. We interpolate maps from curves to
 higher-dimensional subvarieties over finite fields using Frobenius
 differences and descend the resulting maps by a degree bound. The adelic
 closure theorem is independent of Tate--Shafarevich finiteness, which is
-used only to pass to the Brauer--Manin statement.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+used only to pass to the Brauer--Manin statement. These results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
 \footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
 \item \textbf{\detokenize{2026-12-20, 14:54 UTC}} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly:\newline \url{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v1}
 \item \textbf{\detokenize{2026-12-20, 14:54 UTC}} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25454768}{doi:10.5281/zenodo.\detokenize{25454768}} --- latest version at \href{https://doi.org/10.5281/zenodo.25454767}{doi:10.5281/zenodo.\detokenize{25454767}}
+\item \textbf{2026-12-20, 18:47 UTC} --- v2 (this version; Zenodo draft reserved; added Lean~4 formalization, mathematics unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25460241}{doi:10.5281/zenodo.25460241} and GitHub \url{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v2/lean} --- Details: the formalization proves Theorem 1.1, Corollary 1.2, the constant-ambient positive-proportion corollary, Lemma 2.1, Proposition 3.1, Theorem 4.1, Lemma 4.2, and Lemma 4.3 from explicit external algebraic-geometry hypotheses stated in the Lean definitions (vanishing of divisible Tate-Shafarevich elements per OpenAI, Divisors, Theorem 1.2; Brauer-Manin equality for torsors under abelian varieties and local constancy per Creutz, Theorem 6.4 and pp. 4, 15; Weil bounds; Mordell-Weil finite generation; Poincare complete reducibility and isogeny inversion; Hilbert-scheme representability and faithfully flat quotient existence; Pink-Rossler structure; Rossler-Creutz exceptional loci; and geometric Chebotarev density), using only Lean's three standard foundations with zero custom axioms.}
 \footnotetext[3]{Polished version of paper forthcoming.}
+\setcounter{footnote}{3}
 
 \section{Statements and proof of the main theorem}
 

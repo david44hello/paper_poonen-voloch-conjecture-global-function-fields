@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PoonenVoloch",
+  "enable_nanoda": true,
+  "theorem_names": [
+    "PoonenVoloch.Paper.theorem_1_1_main",
+    "PoonenVoloch.Paper.corollary_1_2_density",
+    "PoonenVoloch.Paper.corollary_1_2_constant_ambient",
+    "PoonenVoloch.Paper.lemma_2_1_power_subfield_stabilization",
+    "PoonenVoloch.Paper.lemma_2_1_torus_pigeonhole",
+    "PoonenVoloch.Paper.lemma_2_1_interpolation",
+    "PoonenVoloch.Paper.proposition_3_1_laurent_fixed_field",
+    "PoonenVoloch.Paper.proposition_3_1_constant_descent",
+    "PoonenVoloch.Paper.theorem_4_1_closure",
+    "PoonenVoloch.Paper.lemma_4_2_galois_cocycle_core",
+    "PoonenVoloch.Paper.lemma_4_2_avoidance",
+    "PoonenVoloch.Paper.lemma_4_3_product_cover",
+    "PoonenVoloch.Paper.profinite_lifting_fg",
+    "PoonenVoloch.Paper.non_vacuity_all_contexts",
+    "PoonenVoloch.Paper.lemma_2_1_from_sources",
+    "PoonenVoloch.Paper.proposition_3_1_from_sources",
+    "PoonenVoloch.Paper.lemma_4_2_from_sources",
+    "PoonenVoloch.Paper.lemma_4_3_and_split_from_sources",
+    "PoonenVoloch.Paper.theorem_4_1_from_sources",
+    "PoonenVoloch.Paper.theorem_1_1_and_cor_1_2_from_sources",
+    "PoonenVoloch.Paper.non_vacuity_source_inputs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

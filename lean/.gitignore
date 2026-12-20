@@ -1,0 +1,6 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+scripts/audit_output.log
+scripts/__pycache__/
