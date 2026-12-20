@@ -1,55 +1,35 @@
-# The Poonen–Voloch (2010) Conjecture Proven over Global Function Fields
+# Conditional interpolation from nonconcentrated hits
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 20, 2026 UTC — added Lean 4 formalization, mathematics unchanged; first version December 20, 2026)  
-**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25460241](https://doi.org/10.5281/zenodo.25460241) · [Latest version (Zenodo): 10.5281/zenodo.25454767](https://doi.org/10.5281/zenodo.25454767)  
-**GitHub release tag:** [`v2`](https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v2) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps)
+This Apache-2.0 repository packages a standalone single-theorem Lean 4 comparison for `PoonenVoloch.Paper.lemma_2_1_from_sources`, corresponding to the conditional interpolation deduction in Section 2 (Lemma 2.1, lines 223–243; proof lines 251–412) of Dave Goel, *The Poonen–Voloch (2010) Conjecture Proven over Global Function Fields* ([v2, Zenodo 25460241](https://doi.org/10.5281/zenodo.25460241); Concept DOI `10.5281/zenodo.25454767`).
 
-[Read the `v2` paper](paper/poonen_voloch_conjecture_global_function_fields_v2.pdf) · [`v2` LaTeX source](paper/poonen_voloch_conjecture_global_function_fields_v2.tex)
+## Statement and scope
 
-## Summary
+Fix the abstract point sets, additive groups, evaluation maps, Euclidean Frobenius lattice, well-founded ordered subobject system, and geometric bounds declared in `Lemma21SourceInputs`. Let `psi` be the eventual pointwise limit of the specified maps `approx`. Suppose that along a divisible sequence `seq` of positive degrees, at each index `j` at least `eta * q ^ (seq j)` points of `D_k (seq j)` hit `Z` (with `eta > 0`; normalized strictly against `q^n`, with no upper cardinality bound on `D_k n`), and only `o(q ^ (seq j))` of those hits lie in each fixed designated proper subset `Z'`. Assume both point-level translation stabilizer triviality (`Z_trivial_stab`) and the ordered intersection stabilizer identity (`stabZ = reducedOrigin`), together with the remaining explicit fields of `Lemma21SourceInputs`.
 
-For every closed subscheme `X` of a torsor `T` under an abelian variety over a global function field `K`, the Brauer–Manin set of `X` equals the adelic closure of `X(K)` and is cut out by the Brauer group of `T` alone. This resolves Conjecture C of Poonen and Voloch (2010) over global function fields, including arbitrary mixtures of constant and varying factors. We also prove a quantitative density dichotomy showing that exact local membership on a set of places of upper Dirichlet density one suffices (and for a constant ambient abelian variety, even a positive proportion along a sequence of degrees eventually divisible by every positive integer suffices). These results are verified in Lean.
+Then:
 
-## Lean 4 Verification Scope
+1. some finite `(k + 1)`-tuple (`k >= 1`) in `Z` realizes `reducedOrigin` as the iterated translate intersection `finiteInterTrans`;
+2. every value `psi P` lies in `Z`; and
+3. along a strictly increasing subsequence `sub`, there exist maps `f k` into `Z` of normalized degree `degMorph (f k) / q ^ (seq (sub k)) -> 0`, shifts `0 <= e k <= seq (sub k) / 2`, and a single positive integer `R : ℕ+` killing every error `evalMorph (f k) P - frobE^[e k] (psi P)` on `D_k (seq (sub k))`, with exact equality `evalMorph (f k) P = frobE^[e k] (psi P)` eventually at each fixed point `P` (with the threshold allowed to depend on `P`).
 
-These results are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) given the stated hypotheses described below, checked with `lake comparator` using `nanoda 0.4.32` (`21` declarations across `lean/`, zero custom axioms — only `propext`, `Classical.choice`, `Quot.sound`):
-- The formalization proves Theorem `1.1`, Corollary `1.2`, the constant-ambient positive-proportion corollary, Lemma `2.1`, Proposition `3.1`, Theorem `4.1`, Lemma `4.2`, and Lemma `4.3` (plus `6` source-level companion deductions) from explicit external algebraic-geometry hypotheses stated in the Lean definitions: vanishing of divisible Tate–Shafarevich elements (OpenAI, *Divisors*, Theorem `1.2`), Brauer–Manin equality for torsors under abelian varieties and local constancy (Creutz, Theorem `6.4` and pp. `4`, `15`), Weil bounds, Mordell–Weil finite generation, Poincaré complete reducibility and isogeny inversion, Hilbert-scheme representability and faithfully flat quotient existence, Pink–Rössler structure, Rössler–Creutz exceptional loci, and geometric Chebotarev density (`14` conditional declarations), together with `7` unconditional auxiliary core and non-vacuity declarations.
+This comparison certifies only this abstract conditional implication:
 
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem cross-references.
+- **Explicit `Z_trivial_stab` premise (clarifying `lean/CLAIM_MAP.tsv` line 16):** In `lemma_2_1_from_sources`, point-level stabilizer triviality `Z_trivial_stab` (`lean/PoonenVoloch/Defs/SourcePrimitives.lean` line 101) is an explicit input field of `Lemma21SourceInputs`. The separate derivation of `Z_trivial_stab` from `stabZ = reducedOrigin` occurs in `Lemma21PreStabInputs.toLemma21SourceInputs` (`lean/PoonenVoloch/Defs/SourcePrimitives.lean` lines 436–451) for the library's Section 3 application outside this comparison. The underlying signed library files (including `lean/CLAIM_MAP.tsv`) are retained byte-identical to release `v2`.
+- **Strict exclusions:** No concrete geometric realization on a curve, Jacobian, or abelian variety is constructed or certified here (the library's `lemma21SourceInputsWitness` in `Proofs/NonVacuity.lean` witnesses syntactic consistency only, with `DBar = ℕ`, `genus = 0`, and trivial groups). No Section 3 descent, Section 1 or Corollary 1.2 density, or full Poonen–Voloch conclusion is asserted. The isolated field lemma and the other 20 library declarations remain outside this comparison.
 
-## Repository Contents
+## What to read
 
-- `paper/poonen_voloch_conjecture_global_function_fields_v2.pdf` — Preprint PDF (`v2`, 12 pages, US Letter; MD5 `6526aa8b85a59c4d9465eddef920c43d`)
-- `paper/poonen_voloch_conjecture_global_function_fields_v2.tex` — Complete standalone LaTeX source (`v2`, `amsart`; MD5 `413060ce806c6ac342711441390e7eb4`)
-- `lean/` — Lean 4 (`v4.35.0`) formalization with explicit mathematical hypotheses where indicated (`21` declarations, `0` custom axioms)
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
-- `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v2` release files (excluding `timestamps/`)
+- **[lean/RegistryChallenge.lean](lean/RegistryChallenge.lean)** — Standalone Mathlib-only Challenge stating `PoonenVoloch.Paper.lemma_2_1_from_sources` and all definitions it uses (one deliberate `sorry` placeholder).
+- **[lean/RegistrySolution.lean](lean/RegistrySolution.lean)** — Exact zero-`sorry` Solution proving `PoonenVoloch.Paper.lemma_2_1_from_sources` from the unchanged `PoonenVoloch` proof library.
+- **[lean/comparator.json](lean/comparator.json)** and **[lean/formalization.yaml](lean/formalization.yaml)** — Comparator configuration and structured metadata for this single-theorem comparison.
+- **[lean/README.md](lean/README.md)** — Build and verification commands for both this standalone comparison and the full 21-declaration library.
 
-## How to Verify
+## Proof architecture
 
-From the repository root:
+1. **[lean/PoonenVoloch/Proofs/SourceConstructions.lean](lean/PoonenVoloch/Proofs/SourceConstructions.lean)** (`exists_finite_tuple_reduced_fiber`, `buildInterpolationContext`): selects a minimal finite translate intersection in the well-founded order `ClosedSubE`, applies `stab_char` and `stabZ_eq_origin` to identify it with `reducedOrigin`, invokes `zmt_nakayama_generic_iso` to obtain `(W0, invFirst)`, and combines `bezout_factors_WOf` with `extend_invFirstOf` to build `InterpolationContext`.
+2. **[lean/PoonenVoloch/Proofs/InterpolationCore.lean](lean/PoonenVoloch/Proofs/InterpolationCore.lean)**: proves unconditionally in Mathlib rank stabilization over decreasing power subfields `M^{q^a}`, simultaneous Frobenius-exponent nonvanishing, and general Euclidean-lattice torus covering and pigeonhole small-degree difference bounds.
+3. **[lean/PoonenVoloch/Proofs/Interpolation.lean](lean/PoonenVoloch/Proofs/Interpolation.lean)** (`lemma_2_1_interpolation`): chooses admissible Frobenius exponents from the tensor step data, applies the torus pigeonhole bound and inverse-map pullback to reconstruct maps into `Z` of normalized degree `o(q^n)` agreeing with Frobenius shifts of `psi` on large subsets, compares `rr_fiber_lower` against `jacobian_card_bound` to obtain a uniform bound on the error homomorphism image whose factorial supplies a single `R : ℕ+`, removes the linear error at each fixed point by divisibility (`mul_surjective_JBar`) and eventual divisibility of `seq`, and eliminates the remaining constant translation error using nonconcentration (`hits_proper_little_o`, `translate_proper_or_stab`) and the input premise `Z_trivial_stab`. The `genus = 0` branch uses constant maps via `genus_zero_const`.
 
-```bash
-(cd lean && bash scripts/check.sh)
-```
+## License
 
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
-
-## Rights
-
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
-
-<!-- TIMESTAMP_PROOFS_START -->
-## Cryptographic Timestamp Proofs
-
-Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
-
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (39 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 19:09:52 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 19:09 UTC`)
-
-Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
-
-*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
-<!-- TIMESTAMP_PROOFS_END -->
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).

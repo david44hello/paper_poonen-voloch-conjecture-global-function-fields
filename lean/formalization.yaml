@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Conditional interpolation from nonconcentrated hits"
+  description: >-
+    Formalizes in Lean 4 the conditional interpolation implication
+    PoonenVoloch.Paper.lemma_2_1_from_sources corresponding to Lemma 2.1 of
+    D. Goel, "The Poonen–Voloch (2010) Conjecture Proven over Global Function
+    Fields" (v2, Zenodo 25460241, Section 2, lines 223–243; proof lines
+    251–412). Given the abstract point sets, additive groups, evaluation maps,
+    Euclidean Frobenius lattice, well-founded ordered subobject system, and
+    geometric bounds declared in Lemma21SourceInputs, let psi be the eventual
+    pointwise limit of the specified maps approx. Suppose that along a
+    divisible sequence seq of positive degrees, at each index j at least
+    eta * q ^ (seq j) points in D_k (seq j) hit Z (with eta > 0; normalized
+    strictly against q^n, with no upper cardinality bound on D_k n), and for
+    each fixed designated proper subset Z' the hit count in Z' is
+    o(q ^ (seq j)). Assume explicitly both point-level translation stabilizer
+    triviality (Z_trivial_stab, an input field of Lemma21SourceInputs) and the
+    ordered intersection stabilizer identity (stabZ = reducedOrigin), together
+    with the listed generic isomorphism, tensor-step, Bezout, inverse-extension,
+    Jacobian-size, large-fibre, and divisibility laws. The proof establishes:
+    (1) existence of a finite (k + 1)-tuple (k >= 1) in Z whose iterated
+    translate intersection equals reducedOrigin; (2) universal membership
+    psi P in Z for every P in DBar; and (3) along a strictly increasing
+    subsequence sub, maps f k into Z of normalized degree
+    degMorph (f k) / q ^ (seq (sub k)) -> 0, shifts 0 <= e k <= seq (sub k) / 2,
+    and a single positive integer R killing every error
+    evalMorph (f k) P - frobE^[e k] (psi P) on D_k (seq (sub k)), with exact
+    equality eventually at each fixed point P (with threshold allowed to depend
+    on P). This comparison certifies only this abstract conditional implication:
+    no concrete geometric realization on a curve, Jacobian, or abelian variety
+    is constructed or certified, and no Section 3 descent, Section 1 or
+    Corollary 1.2 density, or full Poonen–Voloch conclusion is asserted. Other
+    declarations in the repository remain outside this comparison.
+  authors:
+    - "Dave Goel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Dave Goel"
+
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["11G30", "11G35", "14G05", "14G15", "14K05"]
+
+sources:
+  - title: "The Poonen–Voloch (2010) Conjecture Proven over Global Function Fields"
+    authors:
+      - "Dave Goel"
+    type: "paper"
+    id: "10.5281/zenodo.25454767"
+    location: "https://doi.org/10.5281/zenodo.25460241"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      Second edition (v2, December 20, 2026), Section 2, Lemma 2.1 (lines
+      223–243) and its proof (lines 251–412 of the TeX). The comparison selects
+      only the abstract conditional implication from the declared hypotheses in
+      Lemma21SourceInputs. Section 2.1 (lines 251–310) motivates the
+      well-founded stabilizer order, Zariski's Main Theorem / Nakayama generic
+      isomorphism criterion, power-subfield stabilization, generic tensor steps,
+      and exceptional subsets. Section 2.2 (lines 312–385) motivates the
+      morphism decomposition, Frobenius lattice action, Bezout factoring, and
+      smooth-curve rational-map extension bounds. Section 2.3 (lines 387–412)
+      motivates the Riemann–Roch large-fibre lower bound, Jacobian cardinality
+      bound, divisibility in JBar, and translation elimination. These geometric
+      ingredients enter here as explicit structure fields; no concrete
+      geometric instance is constructed or verified.
+  - title: "The Brauer–Manin obstruction explains every failure of the Hasse principle for curves of genus at least two over global function fields"
+    authors:
+      - "Dave Goel"
+    type: "paper"
+    id: "10.5281/zenodo.25322747"
+    location: "https://doi.org/10.5281/zenodo.25322747"
+    relationship: "background"
+    author_endorsement: "participated"
+    note: >-
+      Sections 2–4 of the earlier curve argument, in particular Section 3.1 on
+      the degree norm and Section 4.1 equation (10) on bounding the error image.
+      The present abstract argument derives its uniform torsion annihilator R
+      from rr_fiber_lower and jacobian_card_bound, with both estimates supplied
+      as hypotheses.
+  - title: "Abelian varieties"
+    authors:
+      - "J. S. Milne"
+    type: "paper"
+    id: "https://jmilne.org/math/xnotes/AVs.pdf"
+    location: "https://jmilne.org/math/xnotes/AVs.pdf"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Explicit hypothesis source (not proved here): Arithmetic Geometry (1986),
+      revised 2022. Corollary 6.4 and Theorem 12.5 motivate the positive-definite
+      Euclidean lattice and degree norm in EuclideanFrobeniusLattice; Theorems
+      8.2 and 19.1 motivate mul_surjective_JBar and jacobian_card_bound. These
+      laws enter as explicit input fields of Lemma21SourceInputs.
+  - title: "Jacobian varieties"
+    authors:
+      - "J. S. Milne"
+    type: "paper"
+    id: "https://jmilne.org/math/xnotes/JVs.pdf"
+    location: "https://jmilne.org/math/xnotes/JVs.pdf"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Explicit hypothesis source (not proved here): Arithmetic Geometry (1986),
+      revised 2021, Section 6 and Proposition 6.1. These motivate
+      abel_diff_generate and morph_decomp, which remain explicit input fields
+      of Lemma21SourceInputs.
+
+related_formalizations:
+  - id: "https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/commit/7dfee28103b5d245d7242b367a0db34ed675d3dd"
+    relationship: "builds-on"
+    note: >-
+      Reuses the published PoonenVoloch Lean 4 proof library byte-identically
+      from the v2 release commit (lean/PoonenVoloch/ and supporting library
+      modules unchanged) and adds the standalone Mathlib-only
+      RegistryChallenge.lean, RegistrySolution.lean, comparator.json, and
+      formalization.yaml isolating PoonenVoloch.Paper.lemma_2_1_from_sources
+      alone. The other 20 declarations in the published library (including the
+      isolated field lemma and all Section 1, 3, and 4 theorems) remain outside
+      this comparison.
+  - id: "PoonenVoloch.Paper.lemma_2_1_interpolation"
+    relationship: "builds-on"
+    note: >-
+      Declared in the same published proof library at
+      lean/PoonenVoloch/Paper/Statements.lean (lines 139–151, commit
+      7dfee28103b5d245d7242b367a0db34ed675d3dd). The selected declaration
+      lemma_2_1_from_sources derives the finite intersection witness by
+      well-founded minimality and constructs the InterpolationContext via
+      zmt_nakayama_generic_iso, bezout_factors_WOf, and extend_invFirstOf
+      before invoking lemma_2_1_interpolation. The two declarations are
+      distinct.
+
+prover:
+  name: "Lean"
+  version: "v4.35.0"
+
+dependencies:
+  - name: "mathlib"
+    version: "v4.35.0"
+
+artifacts:
+  lean_root: "."
+  lean_toolchain: "lean-toolchain"
+  lakefile: "lakefile.toml"
+  lake_manifest: "lake-manifest.json"
+  challenge_module: "RegistryChallenge"
+  solution_module: "RegistrySolution"
+  comparator_config: "comparator.json"
+
+summary:
+  title: "Conditional interpolation from nonconcentrated hits"
+  abstract: >-
+    Under explicit point, homomorphism, ordered-intersection, stabilizer,
+    inverse-map, and counting assumptions, passes from at least eta * q^n
+    nonconcentrated hits (normalized strictly by q^n) to all-point membership
+    in Z, controlled-degree approximants with a uniform torsion annihilator,
+    and eventual exact interpolation at every fixed point.
+
+status:
+  completeness: "partial"
+  scope: >-
+    Compares PoonenVoloch.Paper.lemma_2_1_from_sources alone (including the
+    finite-tuple intersection witness and all interpolation conclusions). The
+    standalone RegistryChallenge.lean imports Mathlib only and contains one
+    intentional sorry placeholder checked by Comparator against
+    RegistrySolution.lean (which, together with the unchanged PoonenVoloch
+    proof library, contains zero sorry and uses only propext, Classical.choice,
+    and Quot.sound). In Lemma21SourceInputs, the hit lower bound is normalized
+    explicitly against q^n (eta * q ^ (seq j) <= (hits j).card) and
+    Z_trivial_stab is assumed directly as an input field. No concrete geometric
+    realization, Section 3 descent, Section 1 or Corollary 1.2 density, or full
+    Poonen–Voloch conclusion is certified here. The isolated field lemma and
+    all other declarations in the repository remain outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+        - "OpenAI Codex"
+      framework: "Lean 4 / Lake / Mathlib v4.35.0"
+      tool_setup: >-
+        Under Dave Goel's supervision: (1) the underlying PoonenVoloch proof
+        library was authored by Google Gemini sessions, independently cold-built
+        and verified by an OpenAI Codex verifier session (native leanchecker
+        and leanchecker-paranoid, seven export checker replays including
+        standalone NanoDa 0.4.32, and lake comparator plus negative control),
+        and independently audited for statement and scope fidelity by a
+        separate Google Gemini reader session; (2) this standalone single-target
+        packaging (RegistryChallenge.lean, RegistrySolution.lean,
+        comparator.json, formalization.yaml) was authored by the returning
+        Google Gemini library author without modifying any proof library source,
+        with scope assessment by a separate OpenAI Codex operator session, and
+        is submitted for separate independent OpenAI Codex verification and
+        separate independent Google Gemini final reading on the frozen packaged
+        commit.
+      prompting_notes: >-
+        Iterative statement-lock audit, Lean 4 formalization, standalone
+        Mathlib-only Challenge extraction, and independent mechanical and
+        editorial checks against pinned Mathlib v4.35.0.
+  notes: >-
+    Dave Goel supervised the project and assumes responsibility for the
+    formalization. All proof authoring, standalone packaging, independent
+    verification, and independent reading roles are separated as recorded in
+    automation.methods[0].tool_setup.
+
+fidelity:
+  divergences: >-
+    (1) All geometric objects (curve points, Jacobian, abelian variety, closed
+    subvariety, ordered subscheme lattice, morphisms, degrees, and open
+    isomorphism loci) are modeled abstractly by the fields of
+    Lemma21SourceInputs; generic tensor tests, Zariski's Main Theorem /
+    Nakayama generic isomorphism, Bezout factoring, smooth-curve extension,
+    Jacobian point-count bounds, and Riemann–Roch large-fibre estimates enter
+    as explicit hypotheses. No concrete curve, Jacobian, or abelian variety is
+    constructed. The non-vacuity witness in PoonenVoloch/Proofs/NonVacuity.lean
+    (lemma21SourceInputsWitness) uses DBar = Nat, genus = 0, and trivial groups
+    and establishes syntactic consistency only.
+    (2) Hit-count normalization: Lemma 2.1's hypothesis is stated explicitly
+    with lower bound eta * q ^ (seq j) <= (hits j).card and o(q ^ (seq j))
+    concentration in each designated proper subset, with no upper bound on the
+    cardinality of D_k n (hence not phrased as a fraction of all points of
+    D_k n).
+    (3) Stabilizer attribution (clarifying lean/CLAIM_MAP.tsv line 16): in the
+    signed library's CLAIM_MAP.tsv (retained byte-identical to v2), line 16
+    broadly summarizes geometric-point stabilizer triviality alongside the
+    source companion. In the compared declaration lemma_2_1_from_sources
+    itself, point-level stabilizer triviality Z_trivial_stab
+    (PoonenVoloch/Defs/SourcePrimitives.lean, line 101) is an explicit input
+    field of Lemma21SourceInputs alongside stabZ_eq_origin. The derivation of
+    Z_trivial_stab from stabZ = reducedOrigin occurs separately in
+    Lemma21PreStabInputs.toLemma21SourceInputs
+    (PoonenVoloch/Defs/SourcePrimitives.lean, lines 436–451), which feeds the
+    Section 3 companion outside this comparison.
+    (4) Genus-zero branch: rr_fiber_lower carries the guard 1 <= genus, while
+    genus = 0 is handled by constant maps using genus_zero_const.
+    (5) No Section 3 descent, Section 1 or Corollary 1.2 density, or full
+    Poonen–Voloch conclusion is compared here.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "OpenAI Codex"
+    - "Google Gemini"
+  notes: >-
+    Completed prior to this packaged commit: (1) the underlying 21-target
+    PoonenVoloch library (commit 7dfee28103b5d245d7242b367a0db34ed675d3dd,
+    tree 1ef6b1ca) passed independent OpenAI Codex cold-build verification
+    (native leanchecker/leanchecker-paranoid, seven export checker replays
+    including standalone NanoDa 0.4.32, and lake comparator plus negative
+    control) and separate independent Google Gemini final statement reading;
+    (2) the packaging author verified standalone Mathlib-only compilation of
+    RegistryChallenge.lean, lake comparator acceptance against
+    RegistrySolution.lean (including standalone NanoDa 0.4.32 and adversarial
+    negative control), Verso Challenge rendering size, and #print axioms purity
+    on [propext, Classical.choice, Quot.sound]. Separate independent OpenAI
+    Codex verification, separate independent Google Gemini final reading, and
+    fresh operator editorial simulation on this exact frozen packaged commit
+    are performed separately after freeze and are not claimed complete inside
+    this file. No external human peer review is claimed.
+
+alignment:
+  namespace: "PoonenVoloch.Paper"
+  statements:
+    - source: "Section 2, Lemma 2.1 (v2 manuscript, lines 223–243; proof lines 251–412)"
+      lean: "PoonenVoloch.Paper.lemma_2_1_from_sources"
+      module: "RegistryChallenge"
+      status: "proved"
+      note: >-
+        Conditional abstract interpolation with finite-tuple intersection
+        witness. Assumes hits_card with explicit lower bound
+        eta * q ^ (seq j) <= (hits j).card (no upper bound on |D_k n|),
+        o(q ^ (seq j)) hits in each designated proper subset, and
+        Z_trivial_stab directly as an input field of Lemma21SourceInputs
+        (separate from Lemma21PreStabInputs.toLemma21SourceInputs at
+        SourcePrimitives.lean lines 436–451). R is a single positive integer
+        for all indices, whose torsion kernel is finite by fintypeTorsion.
+        The subsequence sub is strictly increasing, the shift exponent e k may
+        vary with k and satisfies e k <= seq (sub k) / 2, and the threshold for
+        eventual exact equality may depend on the fixed point P.
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib (v4.35.0). Explicit algebraic-geometry input laws
+  are motivated by J. S. Milne's notes on Abelian Varieties and Jacobian
+  Varieties and D. Goel's earlier global-function-field curve argument.
