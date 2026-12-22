@@ -1,46 +1,27 @@
 # The Poonen–Voloch (2010) Conjecture Proven over Global Function Fields
 
-**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v2` (December 20, 2026 UTC — added Lean 4 formalization, mathematics unchanged; first version December 20, 2026)  
-**Preprint:** [Zenodo (`v2`): 10.5281/zenodo.25460241](https://doi.org/10.5281/zenodo.25460241) · [Latest version (Zenodo): 10.5281/zenodo.25454767](https://doi.org/10.5281/zenodo.25454767)  
-**GitHub release tag:** [`v2`](https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v2) · **Cryptographic timestamp proofs:** [`timestamps/` on `main`](https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps)
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Version:** v3
+**Permanent record:** https://mathpreprints.org/ZERMA.CYQMC
+**Zenodo DOI (v3):** https://doi.org/10.5281/zenodo.25529795
+**Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25454767
+**Hexagon preprint:** https://hexagonmath.org/2612.05104
+**Timestamp proofs:** https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps
 
-[Read the `v2` paper](paper/poonen_voloch_conjecture_global_function_fields_v2.pdf) · [`v2` LaTeX source](paper/poonen_voloch_conjecture_global_function_fields_v2.tex)
+[Read the v3 paper](paper/poonen_voloch_conjecture_global_function_fields_v3.pdf) · [v3 LaTeX source](paper/poonen_voloch_conjecture_global_function_fields_v3.tex)
 
-## Summary
+## Abstract
 
-For every closed subscheme `X` of a torsor `T` under an abelian variety over a global function field `K`, the Brauer–Manin set of `X` equals the adelic closure of `X(K)` and is cut out by the Brauer group of `T` alone. This resolves Conjecture C of Poonen and Voloch (2010) over global function fields, including arbitrary mixtures of constant and varying factors. We also prove a quantitative density dichotomy showing that exact local membership on a set of places of upper Dirichlet density one suffices (and for a constant ambient abelian variety, even a positive proportion along a sequence of degrees eventually divisible by every positive integer suffices). These results are verified in Lean.
+Let K be a global function field with constant field of order q. For every closed subscheme X of a torsor T under an abelian variety over K, we prove that the Brauer-Manin set of X equals the adelic closure of X(K) and is cut out by the Brauer group of T alone. This resolves the Poonen-Voloch conjecture over global function fields, including arbitrary mixtures of constant and varying factors. We also prove a density dichotomy: an adelic point of T orthogonal to its Brauer group either belongs to the closure of X(K) or has at least c q^n / n places of degree n where it misses X, for every sufficiently large multiple n of some positive integer d, with c > 0. Thus exact local membership on a set of places of upper Dirichlet density one suffices. For a constant ambient abelian variety, even a positive proportion along a sequence of degrees eventually divisible by every positive integer suffices. We interpolate maps from curves to higher-dimensional subvarieties over finite fields using Frobenius differences and descend the resulting maps by a degree bound. The adelic closure theorem is independent of Tate-Shafarevich finiteness, which is used only to pass to the Brauer-Manin statement.
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-These results are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) given the stated hypotheses described below, checked with `lake comparator` using `nanoda 0.4.32` (`21` declarations across `lean/`, zero custom axioms — only `propext`, `Classical.choice`, `Quot.sound`):
-- The formalization proves Theorem `1.1`, Corollary `1.2`, the constant-ambient positive-proportion corollary, Lemma `2.1`, Proposition `3.1`, Theorem `4.1`, Lemma `4.2`, and Lemma `4.3` (plus `6` source-level companion deductions) from explicit external algebraic-geometry hypotheses stated in the Lean definitions: vanishing of divisible Tate–Shafarevich elements (OpenAI, *Divisors*, Theorem `1.2`), Brauer–Manin equality for torsors under abelian varieties and local constancy (Creutz, Theorem `6.4` and pp. `4`, `15`), Weil bounds, Mordell–Weil finite generation, Poincaré complete reducibility and isogeny inversion, Hilbert-scheme representability and faithfully flat quotient existence, Pink–Rössler structure, Rössler–Creutz exceptional loci, and geometric Chebotarev density (`14` conditional declarations), together with `7` unconditional auxiliary core and non-vacuity declarations.
+Lean 4 source: https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v3/lean (checked with `lake comparator` using `nanoda` 0.4.32). Of 21 checked statements, five are general auxiliary lemmas, two are consistency witnesses, and 14 are conditional deductions (covering Theorem 1.1, Corollary 1.2, the constant-ambient corollary, Lemmas 2.1, 4.2, and 4.3, Proposition 3.1, Theorem 4.1, and six source-level companions) proved from cited results, standard facts, and parts of this paper's own arguments (including interpolation, constant descent, avoidance, product-cover, and splitting steps in `PoonenVoloch/Defs/`) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). General geometric instances and their applicability to the paper's setting are not formalized in Lean.
 
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem cross-references.
+## License
 
-## Repository Contents
-
-- `paper/poonen_voloch_conjecture_global_function_fields_v2.pdf` — Preprint PDF (`v2`, 12 pages, US Letter; MD5 `6526aa8b85a59c4d9465eddef920c43d`)
-- `paper/poonen_voloch_conjecture_global_function_fields_v2.tex` — Complete standalone LaTeX source (`v2`, `amsart`; MD5 `413060ce806c6ac342711441390e7eb4`)
-- `lean/` — Lean 4 (`v4.35.0`) formalization with explicit mathematical hypotheses where indicated (`21` declarations, `0` custom axioms)
-- `comparator/` — Sandboxed `lake comparator` challenge (`Challenge.lean`), configuration (`comparator.json`), and guide (`nanoda 0.4.32`)
-- `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v2` release files (excluding `timestamps/`)
-
-## How to Verify
-
-From the repository root:
-
-```bash
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
-
-## Rights
-
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–present. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–present. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
+- **Manuscript and LaTeX source (`paper/`):** All rights reserved.
+- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0 (see `LICENSE`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

@@ -1,0 +1,977 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Poonen-Voloch (2010) Conjecture Proven over Global Function Fields},
+  pdfauthor={Dave Goel}
+}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\A}{\mathbb A}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ol}{\overline}
+\newcommand{\wh}{\widehat}
+
+\title[The Poonen--Voloch (2010) Conjecture over Global Function Fields]{The Poonen--Voloch (2010) Conjecture Proven over Global Function Fields}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14G05, 14G12; Secondary 14K15, 11G35}
+\keywords{Poonen--Voloch conjecture, Brauer--Manin obstruction, adelic closure, abelian varieties, torsors, global function fields, Dirichlet density}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25454768}{December 20, 2026, 14:54 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/ZERMA.CYQMC}{mathpreprints.org/ZERMA.CYQMC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $K$ be a global function field with constant field of order $q$.
+For every closed subscheme $X$ of a torsor $T$ under an abelian variety
+over $K$, we prove that the Brauer--Manin set of $X$ equals the adelic
+closure of $X(K)$ and is cut out by the Brauer group of $T$ alone.
+This resolves the Poonen--Voloch conjecture over global function fields,
+including arbitrary mixtures of constant and varying factors.
+We also prove a density dichotomy: an adelic point of $T$ orthogonal
+to its Brauer group either belongs to the closure of $X(K)$ or has
+at least $c\,q^n/n$ places of degree $n$ where it misses $X$, for
+every sufficiently large multiple $n$ of some positive integer $d$, with
+$c>0$. Thus exact local membership on a set of places of upper Dirichlet
+density one suffices. For a constant ambient abelian variety, even a
+positive proportion along a sequence of degrees eventually divisible by
+every positive integer suffices. We interpolate maps from curves to
+higher-dimensional subvarieties over finite fields using Frobenius
+differences and descend the resulting maps by a degree bound. The adelic
+closure theorem is independent of Tate--Shafarevich finiteness, which is
+used only to pass to the Brauer--Manin statement.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/ZERMA.CYQMC}{mathpreprints.org/ZERMA.CYQMC} and \href{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-20, 14:54 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25454768}{doi:10.5281/zenodo.25454768} (latest \href{https://doi.org/10.5281/zenodo.25454767}{25454767}) \textperiodcentered{} \href{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v1}{GitHub v1}
+\item \textbf{2026-12-20, 19:09 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25460241}{doi:10.5281/zenodo.25460241} \textperiodcentered{} \href{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.05104}{Hexagon 2612.05104}
+\item \textbf{2026-12-22, 14:17 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25529795}{doi:10.5281/zenodo.25529795} \textperiodcentered{} \href{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v3}{GitHub v3} \textperiodcentered{} \href{https://mathpreprints.org/ZERMA.CYQMC/mv3/}{mv3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). Of 21 checked statements, five are general auxiliary lemmas, two are consistency witnesses, and 14 are conditional deductions (covering Theorem~1.1, Corollary~1.2, the constant-ambient corollary, Lemmas~2.1, 4.2, and~4.3, Proposition~3.1, Theorem~4.1, and six source-level companions) proved from cited results, standard facts, and parts of this paper's own arguments (including interpolation, constant descent, avoidance, product-cover, and splitting steps in \texttt{PoonenVoloch/Defs/}) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). General geometric instances and their applicability to the paper's setting are not formalized in Lean.}
+\setcounter{footnote}{2}
+
+\section{Statements and proof of the main theorem}
+
+Let $K$ be the function field of a smooth projective geometrically
+integral curve $D$ over $\F_q$. Its places $v$ are the closed points of
+$D$, with $\deg v=[\kappa(v):\F_q]$. Write $K_v$ for the completion.
+For a proper $K$-scheme $V$ we use $V(\A_K)=\prod_v V(K_v)$ with the
+product topology. We write $\ol{V(K)}$ for the closure of the diagonal
+image and use the torsion cohomological Brauer group $\Br V$.
+The Brauer--Manin set $V(\A_K)^{\Br V}$ consists of those $(x_v)$ for
+which $\sum_v\operatorname{inv}_v(\alpha(x_v))=0$ for every $\alpha\in\Br V$.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be a torsor under an abelian variety $A/K$ and $X\subset T$
+a closed subscheme. Then
+\begin{equation}\label{eq:main}
+ \ol{X(K)}= X(\A_K)^{\Br X}
+ = X(\A_K)\cap T(\A_K)^{\Br T}
+ = X(\A_K)\cap\ol{T(K)} .
+\end{equation}
+For each $x=(x_v)\in T(\A_K)^{\Br T}\setminus\ol{X(K)}$ there exist
+$c>0$ and $d\ge1$ such that for every sufficiently large multiple $n$ of $d$,
+\begin{equation}\label{eq:many}
+ \#\{v:\deg v=n,\ x_v\notin X(K_v)\}\ge c\,q^n/n .
+\end{equation}
+\end{theorem}
+
+The closure identity for $T=A$, together with Corollary~\ref{cor:density}, answers \cite[Conjecture~C]{PV}
+over global function fields. Poonen and Voloch proved the coset-free
+case under additional hypotheses on the ambient variety
+\cite[Theorems~B and D]{PV}. Creutz removed the coset and torsion
+restrictions under the assumption that $A_{\ol K}$ has no
+positive-dimensional isotrivial quotient \cite[Theorems~1.1--1.3]{Creutz}.
+The case of smooth projective geometrically integral curves of genus at
+least two is treated in \cite[Theorem~A]{Goel} and the works cited there.
+Our concern is arbitrary dimension, including mixed factors. Membership
+here is in $X(K_v)$ itself. The reduction question in
+\cite[Remark~3.20]{PV} uses different information.
+
+The distinction between approximation and equality with a single
+rational point occurs already on a constant curve. For $K=\F_q(D)$,
+successive factorial powers $F^{j!}$ of $q$-power Frobenius applied to
+the generic point of $D$ converge at each place to the constant lift
+of its residue point. The residue field is eventually fixed and the
+order of every nonconstant term tends to infinity. This gives one
+tuple in the closure, with distinct residue orbits at distinct places,
+which cannot be diagonal: a morphism with constant germ at even one
+place is constant. See \cite[Remark~1.3]{PV}.
+
+\subsection{From local failures to approximation}
+For a finitely generated abelian group $M$ put
+$\wh M=\varprojlim_m M/mM$ over divisibility. The Mordell--Weil theorem
+and \cite[Proposition~4.1]{PV} identify $\wh{A(K)}$ with the compact
+subgroup $\ol{A(K)}$, functorially also after finite field extension.
+Call a sequence of positive integers \emph{divisible} if it tends to
+infinity and each fixed positive integer divides all sufficiently late
+terms. For $P\in D(\F_{q^n})$ let $v(P)$ denote its underlying place.
+We will prove Theorem~\ref{thm:closure} below directly for the ambient
+completion. It says that a tuple in $\wh{A(K)}$ belongs to $\ol{X(K)}$
+for $X\subset A$ if the number of $P$ at which it misses $X$ is
+$o(q^n)$ along a divisible sequence. This step does not use finiteness
+of the Tate--Shafarevich group.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} assuming Theorem~\ref{thm:closure}]
+First $T(\A_K)^{\Br T}=\ol{T(K)}$ by \cite[Theorem~6.4]{Creutz}
+and finiteness of the Tate--Shafarevich group of $A/K$ including
+the characteristic-primary part \cite[Theorem~1.2]{Div}.
+All places are nonarchimedean, so passing to connected components
+does not change the adelic points. If this set is nonempty then $T$
+has a $K$-point and we identify $T$ with $A$ by translation.
+
+Take $x$ in the ambient Brauer--Manin set. If \eqref{eq:many} fails,
+for each $j$ choose a successively larger multiple $n$ of $j!$ with
+fewer than $q^n/(jn)$ failures of degree $n$. Each contributes $n$
+geometric points. Points of $D(\F_{q^n})$ of strictly smaller degree
+contribute at most $\sum_{r\le n/2}\#D(\F_{q^r})=O(q^{n/2})$ by the
+Weil bound \cite[Theorem~11.1]{MilneJV}. Theorem~\ref{thm:closure}
+now gives $x\in\ol{X(K)}$. In particular every ambient orthogonal
+tuple lying everywhere on $X$ belongs to the closure.
+
+Finally $\ol{X(K)}\subset X(\A_K)^{\Br X}$ by reciprocity and
+continuity, and restriction of classes gives the next inclusion in
+\eqref{eq:main}. To recall the continuity argument even for singular
+$X$, the ambient torsor is projective (descend the tensor product of
+conjugates of an ample bundle over a finite Galois splitting field).
+Thus each torsion class on $X$ is represented by an Azumaya algebra
+\cite[Theorem~1.1]{Gabber}. It extends over a proper model away from
+finitely many places and has zero evaluation there since the valuation
+rings have trivial Brauer group. At a remaining place tensor with the
+opposite of its value at a given point. The resulting algebra splits
+at that point and the smooth scheme of local matrix trivializations
+has a point above it. The local implicit function theorem gives
+splitting on a neighborhood. This proves the asserted continuity.
+\end{proof}
+
+\begin{corollary}\label{cor:density}
+If $x\in T(\A_K)^{\Br T}$ lies on $X$ at places of upper Dirichlet
+density one, then $x\in\ol{X(K)}$. On any such set of places $\Omega$,
+the intersection of $\prod_{v\in\Omega}X(K_v)$ with the closure of
+$T(K)$ in $\prod_{v\in\Omega}T(K_v)$ equals the closure of $X(K)$ there.
+\end{corollary}
+\begin{proof}
+Normalize the sum of $q^{-s\deg v}$ over places by the sum over all
+places and take upper or lower limits as $s\downarrow1$. By the same
+point count the denominator is $-\log(1-q^{1-s})+O(1)$.
+The failures in \eqref{eq:many} contribute at least
+$-(c/d)\log(1-q^{d(1-s)})-O(1)$ and have positive lower density.
+This proves the first assertion. For the second, projection of the
+compact adelic closure of $T(K)$ is exactly its closure on $\Omega$,
+so a tuple in the stated intersection lifts to one covered by the first
+assertion. The reverse inclusion follows from closedness.
+\end{proof}
+
+\subsection{Strategy}
+We first prove a finite-field interpolation lemma. It controls the
+degree of a sequence of maps before a final Frobenius twist. This is
+what allows descent even when the number of maps up to Frobenius is
+unbounded. Next we show that on an isotrivial factor a positive
+proportion of local hits along a divisible sequence suffices when
+counted over a splitting field. For a constant ambient abelian variety
+$A$, this applies directly with $L=K$ and $Y=X$ in
+Proposition~\ref{prop:constant} after choosing an origin; a positive
+proportion of degree-$n$ places gives a positive proportion of
+geometric points by the Weil bound. By contrast, when $A$ becomes
+constant only after a nontrivial cover, the positive proportion must be
+counted over the splitting field, since a positive fraction on the
+original base can disappear on a cover. Finally we separate the
+factors, reduce to finitely many products, and use geometric Galois
+elements to avoid simultaneously the cosets incompatible with the
+varying coordinate. The order of these operations matters: we pass to
+the necessary covers while the missed fraction still tends to zero.
+
+\section{Interpolation on a constant subvariety}\label{sec:interpolation}
+
+Let $k=\F_q$, $k_n=\F_{q^n}$, and let $D/k$ be a smooth projective
+geometrically integral curve. Write $F$ for $q$-power Frobenius on a
+$k$-variety. In this section degrees of maps to an abelian variety are
+measured by a fixed symmetric very ample line bundle. For a constant
+map the degree is zero.
+
+\begin{lemma}\label{lem:interp}
+Let $E/k$ be an abelian variety. Let $Z\subset E$ be a geometrically
+integral closed subvariety with trivial scheme-theoretic translation
+stabilizer. Suppose $\psi:D(\ol k)\to E(\ol k)$ is a pointwise limit
+of $k$-morphisms $D\to E$, meaning eventual equality at every fixed
+point. Along a divisible sequence $n$, write $Q=q^n$. Suppose that for
+some $\eta>0$ there are subsets $S_n\subset D(k_n)$ satisfying
+\[
+ |S_n|\ge\eta Q,\qquad \psi(S_n)\subset Z,\qquad
+ \#\{P\in S_n:\psi(P)\in Z'\}=o(Q)
+\]
+for every fixed proper closed subset $Z'\subset Z_{\ol k}$.
+Then $\psi(D(\ol k))\subset Z(\ol k)$. Moreover, on a subsequence there
+are $k$-morphisms $f_n:D\to Z$ of degree $o(Q)$ in $E$, integers
+$0\le e_n\le n/2$, and a fixed finite subgroup $G\subset E(\ol k)$ such that
+\begin{align}
+ f_n(P)-F^{e_n}\psi(P)&\in G && (P\in D(k_n)),\label{eq:finiteerror}\\
+ f_n(P)&=F^{e_n}\psi(P) &&\text{eventually for every fixed }P\in D(\ol k).
+ \label{eq:fixederror}
+\end{align}
+\end{lemma}
+
+The curve argument of \cite[\S\S2--4]{Goel} uses three points and
+finiteness of maps to a hyperbolic curve up to Frobenius. We use longer
+tuples and allow the reconstructed maps to vary. The degree estimate
+and the uniform finite group in \eqref{eq:finiteerror} together will
+give descent.
+
+\subsection{Differences and the choice of exponents}
+
+When $\dim Z=0$, geometric integrality forces $Z$ to be a single
+$k$-rational point; the difference map below has a one-point source and
+image, and the same finite-error argument applies. In general, for some
+$m\ge 2$ the morphism
+\[
+ \delta:Z^m\longrightarrow E^{m-1},\qquad
+ (z_1,\ldots,z_m)\longmapsto(z_2-z_1,\ldots,z_m-z_1)
+\]
+is an isomorphism over a nonempty open $W^0$ of its reduced image $W$.
+Indeed, over $\ol k$ the fiber over the differences of a tuple is
+isomorphic as a scheme to $\bigcap_i(Z-z_i)$, parametrizing the common
+translation. The intersection over \emph{all} geometric points $z_i$ is
+the scheme stabilizer. To see this, a translation over a test scheme
+carrying all these constant sections into $Z$ carries $Z$ into $Z$.
+The sections remain schematically dense after base change, as is seen
+on affine opens by expanding functions in linearly independent coefficients
+over $\ol k$. Inclusion of the translate implies equality, since the two
+flat families have the same Hilbert polynomial on each geometric fiber
+and the kernel of the restriction on structure sheaves then vanishes
+by flatness and Nakayama's lemma. One may test this on the intersection
+scheme itself. Noetherianity now gives a finite tuple with fiber a reduced
+point. By properness the map to $W$ is finite near that fiber. The unit
+map on direct images is surjective there after shrinking, by Nakayama's
+lemma, and injective by dominance and reducedness. This proves the
+assertion, taking the isomorphism locus over $k$.
+
+For any prescribed $N\ge m$ we can choose exponents
+$0\le a_1<\cdots<a_N$ so that \emph{every} increasing $m$-subtuple gives
+\[
+ (F^{a_{i_1}}z,\ldots,F^{a_{i_m}}z)\in \delta^{-1}(W^0)
+ \quad\text{for generic }z\in Z.
+\]
+Here is a proof that also allows $Z$ to be singular. In the function
+field $M=k(Z)$ a finite list independent over $k$ is independent over
+$M^{q^a}$ for all sufficiently large $a$. Indeed its ranks over these
+decreasing fields stabilize. A basis sublist at stabilization remains
+a basis, so the unique expansion coefficients of the other entries
+belong to $\bigcap_a M^{q^a}=k$. For the equality, all divisorial
+valuations on a normal projective model vanish on a nonzero element of
+the intersection. Such an element is constant, and $k$ is algebraically
+closed in $M$.
+
+Take a dense affine open $U\subset Z$ over $k$. Choose a nonzero regular
+function on $U^m$ vanishing on the complement of the indicated good
+open. Expand it as a sum of tensors with independent last factors over
+$k$, retaining the nonzero coefficient functions on $U^{m-1}$. Do the
+same recursively for these functions down to arity one. Append the
+exponents one at a time, requiring nonvanishing at the generic point
+for all retained functions on all subtuples of the corresponding arity.
+For a new last exponent $a$ the expression to test is
+$\sum_j c_j g_j^{q^a}$ in $M$, with $c_j$ the earlier evaluations, not
+all zero, and $g_j$ independent over $k$. Write the $c_j$ in a $k$-basis
+of their span. The new coefficients in front of the basis vectors
+are $q^a$-th powers of nonzero $k$-linear combinations of the $g_j$.
+The field observation gives nonvanishing for large $a$.
+Only finitely many conditions occur at each step. This proves the
+choice of exponents. For each fixed list the union of its exceptional
+sets is a fixed proper closed subset of $Z_{\ol k}$.
+
+\subsection{Reconstruction with small degree}
+
+Let $J$ be the Jacobian of $D$. A divisor of degree one over $k$
+exists by the Weil bounds over consecutive large extensions and
+pushforward of points. Write $i:D\to J$ for the corresponding Abel map.
+In genus zero all maps to $E$ are constant by
+\cite[Corollary~3.8]{MilneAV} over $\ol k$, and hence $\psi$ is
+constant with value in $Z(k)$. The constant maps with $e_n=0$ suffice.
+Assume now that the genus is positive.
+Every $k$-morphism $D\to E$ is uniquely of the form $\lambda i+b$ with
+$\lambda\in\Lambda=\Hom_k(J,E)$ and $b\in E(k)$. This follows by using
+a geometric base point in the Jacobian universal property
+\cite[Proposition~6.1]{MilneJV} and descending by uniqueness.
+Differences of geometric points of $D$ generate $J(\ol k)$.
+Thus the linear parts of the approximating morphisms eventually agree
+on each element of $J(\ol k)$ and the translation parts eventually agree
+as well. We obtain
+\[
+ \psi=u i+b,\qquad u:J(\ol k)\longrightarrow E(\ol k)
+\]
+with $u$ a homomorphism commuting with $F$. For each $n$ a single
+$\lambda_n\in\Lambda$ agrees with $u$ on the finite group $J(k_n)$.
+
+As in \cite[\S3.1]{Goel}, put $\|\lambda\|^2=\deg(\lambda i)^*\mathcal L$,
+where $\mathcal L$ is our symmetric very ample bundle on $E$.
+The group $\Lambda$ is free of finite rank, and the theorem of the cube
+gives the parallelogram identity
+\cite[Theorem~12.5 and Corollary~6.4]{MilneAV}. This gives a Euclidean
+norm on $V=\Lambda\otimes_{\Z}\mathbb R$. The quadratic form
+is positive on nonzero rational vectors by generation, and its rational
+matrix would have a rational null vector if singular. Postcomposition
+by $F$ induces $T$ on $V$ with $\|Tx\|=\sqrt q\,\|x\|$, since
+$F^*\mathcal L\simeq\mathcal L^{\otimes q}$.
+In particular $T^n-1$ is invertible.
+
+Fix $\epsilon>0$. Cover $V/\Lambda$ by the images of $s$ open balls
+of diameter $\epsilon$ and take $N=(m-1)s+1$ exponents as above.
+Among
+\[
+ (T^n-1)^{-1}T^{a_i}\lambda_n\bmod\Lambda
+ \qquad (1\le i\le N)
+\]
+there are $m$ in one image. Denote their exponents by
+$b_1<\cdots<b_m$. Subtract representatives in the same ball and apply
+$T^n-1$. This gives homomorphisms
+\[
+ \alpha_j=(T^{b_j}-T^{b_1})\lambda_n-(T^n-1)\gamma_j,\qquad
+ \gamma_j\in\Lambda,\quad \|\alpha_j\|\le(\sqrt Q+1)\epsilon
+ \qquad(2\le j\le m).
+\]
+On $D(k_n)$ the morphism $\beta=(\alpha_j i)_{j=2}^m$ agrees with the
+differences of the $F^{b_j}\psi$, because each $\gamma_j$ is defined
+over $k$ and $b$ is fixed by $F$. Its degree in the product embedding
+is at most $4(m-1)Q\epsilon^2$.
+
+Fix homogeneous equations cutting out $W$ in this embedding, of degrees
+at most $h\ge1$. If $4h(m-1)\epsilon^2<\eta$, then $\beta$ factors
+through $W$: otherwise some nonzero pulled back section has at least
+$\eta Q$ distinct zeros and smaller degree. For fixed $\epsilon$ and
+large $n$, all but $o(Q)$ of the hits avoid the exceptional sets of the
+fixed list. At those hits $\beta$ lands in $W^0$. The first coordinate of
+$\delta^{-1}\beta$ thus gives a rational map extending to a $k$-morphism
+$f_n:D\to Z$ by smoothness and properness, with
+$f_n(P)=F^{b_1}\psi(P)$ at those hits. Its degree is at most
+$C\deg\beta$ for a fixed $C$. Indeed the first coordinate of the inverse
+on $W^0$ is given locally by tuples of homogeneous forms of equal degree
+in the ambient coordinates. Take a finite such cover, use one tuple
+at the generic image of $\beta$, and remove its common zero divisor
+on $D$.
+
+Let $\epsilon$ tend to zero, selecting successively later indices $n$
+large enough for at least $\eta Q/2$ agreements and for the largest
+chosen exponent to be at most $n/2$. This gives $\deg f_n=o(Q)$ and
+$e_n=b_1$ on a subsequence.
+
+\subsection{Controlling every fixed point}
+
+Write $f_n=v_n i+d_n$. On the agreement set the homomorphism
+$w_n=v_n-F^{e_n}u$ on $J(k_n)$ sends $i(P)$ to $b-d_n$.
+Its image has bounded cardinality by \cite[\S4.1, (10)]{Goel}.
+For clarity, if $g$ is the genus of $D$ and $g>0$, choose $g$ distinct
+agreement points successively, imposing one independent condition on
+regular differentials at every step. A nonzero remaining differential
+rules out at most $2g-2$ points by its zeros, and we also omit the
+previous choices. Thus there are $\gg Q^g$ ordered choices.
+Riemann--Roch gives $h^0=1$ for the resulting degree-$g$ divisor.
+Consequently its class determines the tuple up to permutation.
+The sums of the $i(P)$ yield $\gg Q^g$ distinct elements in a single
+fiber of $w_n$, while $|J(k_n)|\le(\sqrt Q+1)^{2g}$
+by \cite[Theorem~19.1]{MilneAV}.
+
+A fixed positive integer $R$ therefore kills all the images. Given
+$x\in J(\ol k)$ write $x=Ry$ by surjectivity of multiplication
+\cite[Theorem~8.2]{MilneAV}. Eventually $y\in J(k_n)$, so $w_n(x)=0$.
+Pass to a further subsequence with $d_n-b=c$ fixed in $E(k)$. For
+every fixed $P$ we now have $\psi(P)+c\in Z$, since $F^{e_n}$
+preserves $Z$ in both directions on geometric points. Applying this
+to the Zariski dense union of the hit values shows $Z+c\subset Z$,
+hence equality and $c=0$. This proves both conclusions of
+Lemma~\ref{lem:interp}, with $G=E[R](\ol k)$.
+\hfill$\square$
+
+\section{Descent of the isotrivial coordinate}\label{sec:constant}
+
+\begin{proposition}\label{prop:constant}
+Let $B/K$ be an abelian variety, constant over a finite Galois extension
+$L/K$, and let $Y\subset B_L$ be a closed subvariety. Write
+$L=k(D)$ with full constant field $k=\F_q$ and smooth projective
+geometrically integral base curve $D$. Put $k_n=\F_{q^n}$. Let
+$u\in\wh{B(K)}$ and denote its local values over $L$ by $u_w$.
+Suppose that along a divisible sequence of degrees $n$, for some $\eta>0$,
+\[
+  \#\{P\in D(k_n): u_{w(P)}\in Y(L_{w(P)})\}\ \geq\ \eta q^n,
+\]
+where $w(P)$ is the closed point below $P$. Then $u$ is a limit
+in $\wh{B(K)}$ of points of $B(K)$ lying on $Y$ over $L$.
+\end{proposition}
+
+\begin{proof}
+Fix a constant model $B_L=(B_0)_L$ with $B_0/k$. We call the points
+counted in the hypothesis hits. We may enlarge $k$ by any fixed degree
+$r$, replacing $L$ by its compositum with the new constants and $n$ by
+$n/r$ on a tail of the sequence. The geometric points being counted
+are unchanged, and membership in an existing closed subvariety is
+unchanged by extension of the local fields. The new extension of $K$
+is still Galois. Only constant extensions are used in this proof.
+
+\smallskip\noindent\textit{A minimal locus.}
+Consider the reduced closed subsets of $Y$ over finite constant
+extensions that receive a positive proportion of hits along some
+subsequence. Compare them after base change to $L\ol k$.
+They remain reduced since the extensions of constants are separable.
+This nonempty family has a member minimal under inclusion, by
+Noetherianity of $Y_{L\ol k}$. Work over a finite constant extension
+defining that member, replace $Y$ by it, and pass to its witnessing
+subsequence, adjusting $L,k,q,n,\eta$ accordingly.
+
+Every fixed proper closed subset of this new $Y$ over any further
+finite constant extension accounts for $o(q^n)$ hits. Otherwise its
+reduction receives a positive proportion along a subsequence and
+remains strictly smaller over $L\ol k$, contrary to minimality.
+In particular $Y$ is irreducible over every such extension, since
+a finite union of proper components could not account for the hits.
+The local points belonging to $Y$ form a schematically dense family
+over $L$, since $Y$ is reduced.
+
+\smallskip\noindent\textit{Common Taylor increments.}
+Let $p=\operatorname{char} k$ and choose a separating variable $t$
+for $L/k$. For $h\geq 1$ put $R_h=L[T]/(T^{h+1})$ and write
+$\tau_h:L\to R_h$ for Taylor expansion sending $t$ to $t+T$ and
+reducing to the identity modulo $T$. This exists uniquely by separability
+of $L/k(t)$. It extends to Taylor expansion on each $L_w$. Indeed, for
+a uniformizer $\varpi\in L$ write $L_w=k(w)((\varpi))$. The derivative
+$dt/d\varpi$ is nonzero since $\varpi$, having valuation one, is also
+a separating variable. In the Laurent series expansion substitute
+$\varpi+V$ for $\varpi$, where $V$ is the unique series in
+$T L_w[[T]]$ satisfying
+\[
+ t(\varpi+V)=t(\varpi)+T.
+\]
+Here substitution is by formal expansion coefficient by coefficient,
+and $V$ has invertible linear coefficient. Uniqueness gives compatibility
+on $L$. The elements fixed at all orders in $L_w$ are exactly $k(w)$.
+Indeed, for a nonconstant Laurent series choose the least $p$-adic
+valuation $j$ of a nonzero exponent with nonzero coefficient. In expansion
+in $V$ the coefficient of $V^{p^j}$ is nonzero, as is seen by writing
+each exponent as $m p^j$ and using
+$(\varpi+V)^{m p^j}=(\varpi^{p^j}+V^{p^j})^m$.
+The fixed field in $L$ is therefore $k$.
+
+For each $h$ there is a single $\Delta_h\in B_0(R_h)$ such that
+\[
+             \tau_h(u_w)-u_w=\Delta_h\qquad\text{for every }w ,
+\]
+with base change understood. To see this choose $a$ with $p^a>h$
+and $u'\in B(K)$ representing $u$ modulo $p^a$. The local difference
+$u_w-u'$ is a $p^a$-multiple. On points over the truncated local
+polynomial ring, $[p^a]$ kills the kernel of reduction modulo $T$,
+by factorization through the $a$-fold relative Frobenius. Thus we can
+take $\Delta_h=\tau_h(u')-u'$ in the constant model.
+
+It follows that, as closed subschemes over $R_h$,
+\begin{equation}\label{eq:taylor-trans}
+                  \tau_h Y=Y_{R_h}+\Delta_h .
+\end{equation}
+Indeed the translate of $\tau_hY$ by $-\Delta_h$ contains the constant
+extensions of all the hitting local points. Restrict its equations
+to $Y_{R_h}$ on affine opens. Each coefficient in $1,T,\ldots,T^h$
+vanishes by density, which proves one inclusion. Both schemes are flat
+over $R_h$ and coincide modulo $T$, so the kernel of the resulting
+surjection of structure sheaves vanishes by flatness of the target
+and Nakayama's lemma.
+
+\smallskip\noindent\textit{The orbit over the constants.}
+Let $W$ be the scheme-theoretic image of
+\[
+ B_L\longrightarrow \operatorname{Hilb}(B_0)_L,\qquad a\longmapsto [Y+a].
+\]
+We use the projective Hilbert scheme for the fixed Hilbert polynomial
+\cite[Theorem~5.1, applied to the structure sheaf]{Nitsure}.
+Translations preserve this polynomial by flatness of the family
+and geometric connectedness of $B_0$. Formation of the image commutes
+with flat base change, so $W$ is geometrically integral and is the
+whole orbit on geometric points by properness.
+By \eqref{eq:taylor-trans}, $\tau_h W=W_{R_h}$, since translation
+by $\Delta_h$ reparametrizes the source. Thus $W$ is defined over $k$.
+In detail, take a projective embedding of the Hilbert scheme over $k$.
+In each degree the space of equations of $W$ is the kernel of pullback
+of forms to the orbit source. This kernel commutes with both base
+changes to $R_h$ by flatness. The basis in reduced row echelon form
+is unchanged by $\tau_h$, since projection to its pivot columns remains
+an isomorphism over $R_h$. Its coefficients are consequently in $k$.
+
+After enlarging constants we may take a $k$-point $[U]$ of this orbit,
+since a nonempty scheme of finite type over a finite field has a closed
+point with finite residue field.
+Let $S$ be the full scheme stabilizer of $U$ in $B_0$. We recall why
+the orbit with origin $[U]$ is the abelian quotient $E=B_0/S$,
+including when $S$ is nonreduced. The orbit map $\pi$ from $B_0$
+is faithfully flat by generic flatness and translation over an
+algebraic closure. Its fiber relation is $B_0\times S$, via
+$(a,s)\mapsto(a,a+s)$. Thus it represents the fppf quotient on the
+orbit, and addition and inverse descend. The resulting group is
+projective and geometrically integral, hence an abelian variety
+(smoothness follows by translating the smooth locus).
+The invariant subscheme $U$ descends to a closed subscheme $Z\subset E$
+by faithfully flat descent of its ideal. The preimage of $\Stab(Z)$
+is $S$, so $Z$ has trivial scheme stabilizer.
+
+Let $b\in E(L)$ be the orbit coordinate of $[Y]$. We have
+\begin{equation}\label{eq:constant-locus}
+        Y=\pi^{-1}(b+Z_L),\qquad \tau_h b=b+\pi(\Delta_h).
+\end{equation}
+The first identity can be checked after faithfully flat extension
+lifting $b$, and the second follows from \eqref{eq:taylor-trans}.
+Thus no rational lift of $b$ is needed. The scheme $Z$ is reduced by
+faithful flatness and is geometrically integral by perfection of $k$
+and irreducibility of $Y$ over all constant extensions. At every $w$,
+\[
+                \alpha_w=\pi(u_w)-b\in E(k(w)),
+\]
+because it is fixed by Taylor expansion at all orders, as one sees
+in any affine chart over $k$ containing the point.
+
+\smallskip\noindent\textit{Recovering all places.}
+The $\alpha_w$ define a function $\psi:D(\ol k)\to E(\ol k)$ by
+the residue field embedding at each geometric point. This is a pointwise
+limit of $k$-morphisms. Indeed, approximate $u$ by points of $B(K)$,
+apply $\pi$, subtract $b$, and extend the resulting $L$-points over
+$D$ by properness. Reduction at each fixed place is eventually constant.
+The hits map into $Z$, and each proper geometric closed subset of $Z$
+is defined over a finite constant extension. Its translated preimage
+is proper in $Y$ by \eqref{eq:constant-locus}, so accounts for
+$o(q^n)$ hits. Lemma~\ref{lem:interp} therefore puts every value
+of $\psi$ on $Z$. Since the $\alpha_w$ themselves are constant local
+points, $u_w\in Y(L_w)$ for \emph{every} $w$.
+
+\smallskip\noindent\textit{Descending the approximants.}
+For each $\sigma\in\Gal(L/K)$ the local tuple is invariant, so it
+also belongs everywhere to $\sigma Y$. Density gives $Y=\sigma Y$
+by intersection and application of the inverse. Thus $Y$, its
+scheme stabilizer $S_L$, and the quotient map descend to $K$.
+Write $E_K'$ for the descended quotient, so $(E_K')_L=E_L$.
+
+The actions on $D$ and on $E$ are semilinear over $k$. For $D$ this
+follows from the function field description. For $E$ use that any
+homomorphism over $L$ between constant abelian varieties is defined
+over $k$ (see \cite[Corollary~20.4(b)]{MilneAV}; directly, its graph on
+prime-to-$p$ torsion is dense in the graph and consists of points over
+algebraic constants, so the graph descends to $\ol k$ and then to $k$
+by Galois invariance). This applies to the homomorphisms from the
+constant twists. Further, $\delta_\sigma=\sigma b-b$ translates
+$\sigma Z$ onto $Z$. This transporter is defined over $k$ and has a
+single geometric point by the stabilizer condition, so
+$\delta_\sigma\in E(k)$. Consequently
+\[
+                  \sigma\psi+\delta_\sigma=\psi ,
+\]
+where conjugation acts on source and target. On geometric points one
+uses matching extensions of the constant-field automorphism. These
+preserve $D(k_n)$ and commute with $q$-power Frobenius $F$.
+
+Take the maps $f_n:D\to Z$ and exponents $e_n$ of
+Lemma~\ref{lem:interp} along its subsequence. The difference
+$\sigma f_n+\delta_\sigma-f_n$ is an ordinary $k$-morphism into $E$ of
+degree $o(q^n)$, since the changes of coordinates are fixed and the
+degree of a difference is bounded by twice the sum of degrees for a
+symmetric ample bundle. On $D(k_n)$ its values lie in a fixed finite
+set by the bounded errors relative to $F^{e_n}\psi$ and the preceding
+equivariance. A fiber has size $\gg q^n$ by the Weil bound, so the map
+is constant. Otherwise a hyperplane through that value missing another
+image point would pull back to a divisor of degree $o(q^n)$.
+Agreement at a fixed geometric point and its conjugate for all large
+$n$ makes the constant zero. Since the group is finite this holds
+simultaneously for all $\sigma$. Hence
+\[
+                  y_n=b+F^{n-e_n}f_n\ \in E_K'(K)
+\]
+and $y_n\in b+Z(L)$, viewing morphisms as points at the generic point.
+
+At each fixed $w$, $F^n$ eventually acts identically on $k(w)$, and
+$f_n$ agrees there with $F^{e_n}\psi$. Postcomposition by $F^{n-e_n}$
+gives agreement with the constant value $\alpha_w$ modulo the
+$q^{n-e_n}$-th power of the maximal ideal, by raising coordinates
+in a chart over $k$ to that power. As $n-e_n\to\infty$, the $y_n$
+converge to $\pi u$ at every place over $L$, hence over $K$.
+This is convergence in $\wh{E_K'(K)}$ by
+\cite[Corollary~1]{Milne72} or \cite[Proposition~4.1]{PV}.
+
+\smallskip\noindent\textit{Lifting.}
+The image $J=\pi B(K)$ has finite index in $E_K'(K)$ by complete
+reducibility up to isogeny over $K$ and finite generation.
+Thus $y_n$ eventually belongs to $J$ and converges to $\pi u$ in
+$\wh J$. For each $m\ge1$ take $a_m\in B(K)$ representing $u$ modulo
+$m$. For sufficiently large $n$ we have $y_n-\pi a_m\in mJ$.
+Lift this difference in $mB(K)$ and add $a_m$.
+The result belongs to $Y$ by \eqref{eq:constant-locus}.
+Taking $m$ through factorials gives the required approximation.
+\end{proof}
+
+\section{The varying factor and simultaneous local tests}\label{sec:mixed}
+
+We now pass from Proposition~\ref{prop:constant} to a general abelian
+variety. All local membership conditions in this section concern points
+over the completed fields, including at places of bad reduction.
+
+\begin{theorem}\label{thm:closure}
+Let $A$ be an abelian variety over a global function field $K$,
+let $X\subset A$ be a closed subscheme, and let $x\in\wh{A(K)}$.
+Suppose that along a divisible sequence of degrees the proportion of
+geometric points of the base curve over the corresponding finite fields
+at which the local value of $x$ belongs to $X$ tends to one.
+Then $x$ is in the closure of $X(K)$ in $\wh{A(K)}$.
+\end{theorem}
+
+We use the identification of the completion with the adelic closure
+\cite[Proposition~4.1]{PV}. For any fixed finite extension of global
+function fields with constant field degree $e$, replace $n$ by $n/e$
+along a tail of the sequence. This is again a divisible sequence. A set
+of $o(q^n)$ exceptional geometric points still has size $o(q^n)$ upstairs,
+where $q$ denotes the original constant field size. Indeed the map of base
+curves has bounded geometric fibers and the fields used to count points
+are unchanged. The same argument pushes a positive proportion upstairs
+down to a positive proportion downstairs. We will only select a single
+component with a positive proportion of hits \emph{after} passing to a
+common field of definition.
+
+\subsection{Avoidance in specified degrees}
+
+\begin{lemma}\label{lem:avoidance}
+Let $V$ be an abelian variety over a global function field $L$ with
+constant field $\F_Q$. For any finite list of nonzero elements of
+$\wh{V(L)}$, there are $d\geq 1$ and $\eta>0$ such that at least
+$\eta Q^n/n$ places of degree $n$ have all their local values nonzero,
+for every sufficiently large multiple $n$ of $d$.
+\end{lemma}
+
+\begin{proof}
+We refine the argument of \cite[Proposition~3.1]{Creutz}. The key is
+to find a simultaneous witness acting trivially on the algebraic
+constants. This permits the degrees to be restricted to multiples.
+
+Discard the elements which are nonzero at every place. The remaining
+elements have infinite order, since torsion in the completion of a
+finitely generated abelian group is rational. For each such element
+$y$ fix a place where it is zero, and choose a prime $\ell$ at which
+its projection to the $\ell$-adic completion has infinite order.
+This is possible by finite generation. We include $\ell=p$,
+the characteristic of $L$.
+
+Choose representatives $R_a\in V(L)$ of $y$ modulo $\ell^a$ and
+$S_a\in V(L)$ such that $R_{a+1}=R_a+\ell^a S_a$. At \emph{any}
+place $w$ where $y$ is zero, there exist $z_{a,w}\in V(L_w)$ with
+\[
+ \ell^a z_{a,w}=R_a,\qquad
+ \ell z_{a+1,w}=z_{a,w}+S_a.
+\]
+Indeed $y-R_a\in\ell^a\wh{V(L)}$ gives local divisibility. The
+nonempty finite sets of division points have transition maps
+$z\mapsto\ell z-S_a$, so compactness gives compatible choices.
+All these points are algebraic by finiteness of multiplication and
+separable by \cite[Lemma~3.1]{PV}. For each $w$ identify $L^{\mathrm{sep}}$
+with the separable closure of $L$ inside an algebraic closure of $L_w$.
+
+Take one such sequence $z_a$ from the fixed zero place and set
+\[
+ T_\ell=\varprojlim_a V[\ell^a](L^{\mathrm{sep}}),\qquad
+ c_y(\sigma)=(\sigma z_a-z_a)_a\in T_\ell,\quad
+ \sigma\in G_L=\Gal(L^{\mathrm{sep}}/L).
+\]
+This continuous cocycle has infinite order in $H^1(G_L,T_\ell)$.
+If a positive multiple $b c_y$ were the coboundary of $(t_a)_a$,
+then $b z_a-t_a$ would be rational and hence $bR_a$ divisible
+by $\ell^a$ in $V(L)$ for every $a$, contradicting the choice of
+$\ell$. At each zero place $w$ the restriction to a decomposition
+group is the coboundary of $(z_a-z_{a,w})_a\in T_\ell$. In particular
+this is a coboundary in the Tate module itself even when $\ell=p$,
+without assuming that every separable torsion point admits arbitrarily
+deep separable division.
+
+Let $N_\ell$ be the kernel of the action of $G_L$ on the corresponding
+$T=T_\ell$. The restriction of the cocycle to $N_\ell$ is a nonzero
+homomorphism into $T$, by inflation--restriction and the finiteness of
+$H^1(G_L/N_\ell,T)$ in \cite[Lemma~3.9]{Creutz}. It is equivariant for
+conjugation by $G_L$. Its restriction to $N_\ell\cap G_L^{\mathrm{geom}}$
+is still nonzero, where $G_L^{\mathrm{geom}}$ fixes the algebraic constants.
+Otherwise it would factor through a subgroup of the constant field
+Galois group, on which conjugation is trivial. Its image would then lie
+in $T^{G_L}=0$ by finiteness of rational torsion.
+
+Now restrict all these homomorphisms to
+$N=G_L^{\mathrm{geom}}\cap\bigcap_\ell N_\ell$, using just the finitely many
+chosen primes. Each still has infinite image. Otherwise the restriction
+would vanish since $T_\ell$ is torsion free, and the preceding nonzero
+homomorphism would factor through a closed subgroup of the product of
+the other torsion images. Such a subgroup has an open subgroup all of
+whose finite continuous quotients have order prime to $\ell$, by taking
+open pro-$\ell'$ subgroups at each other prime $\ell'$. It has no
+nonzero continuous homomorphism into $T_\ell$.
+
+At sufficiently high finite levels modulo $\ell^a T_\ell$ the kernels in $N$ have indices
+greater than the number of remaining tests. Choose an element outside
+their union by counting in a common finite quotient. Record the torsion
+actions and cocycle values at these levels in one finite Galois
+quotient of $G_L$, using the semidirect products of the coefficient
+groups with their automorphism groups. The chosen element acts
+trivially on these torsion groups and nontrivially by every cocycle.
+The same holds for its conjugates. At an unramified place in this
+Frobenius class a local zero would give a coboundary, hence zero on
+Frobenius, a contradiction. If there are no remaining tests we may
+take the trivial quotient.
+
+Finally the class is geometric. For degrees divisible by the constant
+field degree of this finite Galois cover, the geometric Chebotarev
+estimate gives the asserted lower bound. Indeed, on a fixed geometric
+component of the smooth projective covering curve the chosen deck
+transformation preserves that component. Compose the $Q^n$-power
+action with its inverse to twist the descent to $\F_{Q^n}$. This is
+a descent datum since the transformation has finite order and commutes
+with Frobenius. By the Weil bound the twist has $Q^n+O(Q^{n/2})$
+rational points, with fixed genus. Outside the branch locus their
+images have the required Frobenius action over $\F_{Q^n}$, up to the
+choice of inverse convention, which also preserves nonvanishing.
+After discarding smaller degrees, which contribute $O(n Q^{n/2})$
+by the Weil bound, use the bounded size of the geometric fibers and
+divide by $n$ to count places.
+\end{proof}
+
+\subsection{A finite union of products}
+
+Call an abelian variety geometrically traceless if it admits no
+nonzero homomorphism from a constant abelian variety over the algebraic
+closure. This property passes to quotients by complete reducibility.
+
+\begin{lemma}\label{lem:productcover}
+Suppose that $B/K$ becomes constant over a finite Galois extension
+and that $C/K$ is geometrically traceless. Let $W\subset B\times C$
+be closed and $(u,v)\in\wh{B(K)}\times\wh{C(K)}$. There are a finite
+Galois extension $L/K$ splitting $B$ and finitely many products
+\[
+       Y_i\times(c_i+H_i)\ \subset\ W_L,
+       \qquad Y_i\subset B_L,\quad c_i\in C(L),
+\]
+with $Y_i$ closed and $H_i\subset C_L$ abelian subvarieties, such
+that every local value of $(u,v)$ over $L$ lying in $W$ lies in at
+least one of the products.
+\end{lemma}
+
+\begin{proof}
+Write $P=B\times C$. We may enlarge a finite separable splitting field
+$L$ during the construction, taking a common Galois closure at the end.
+For a closed subscheme defined over the current field, membership of an
+extended local point is equivalent to membership before extension, by
+faithful flatness. We may replace each closed subscheme by the reduced
+closure of its separable points. See also \cite[proof of Lemma~4.2]{Creutz}.
+Here is a direct verification. A uniformizer in $L$ at $w$ is a
+$p$-basis of both $L$ and $L_w$, so $L_w/L$ is separable.
+The residue field of the image of any $L_w$-point is therefore a
+separably generated extension of $L$. The reduced closure of that
+image has a dense smooth open, and hence dense separable points by
+local \'etale coordinates. This proves the replacement. The closure is geometrically reduced
+since over the separable closure it has a dense set of rational points.
+Passing to a finite separable extension thus lets us work with
+geometrically integral components.
+
+For each such component $U$ we either have a geometric translate
+with dense torsion, or we reduce the dimension of the locus needed
+to contain the local values lying in $U$. We give the reduction since
+it must apply with both factors present. Set $L_0=L\ol{\F}_p$.
+In the second case no translate has dense torsion even over a larger
+algebraically closed field. Indeed all torsion points are already
+defined over $\ol L$, so their reduced closure is defined there.
+If it is a translate of $U$ after extension, it is one over $\ol L$
+by the finite type scheme of translations carrying one closed
+subscheme to the other.
+
+Apply \cite[Proposition~3.1]{Rossler} over $L_0$ with the finitely
+generated subgroup $P(L)$. It gives an integer $a$ such that for
+every $R\in P(L)$ the exceptional scheme
+$\operatorname{Exc}_a(P,U-R)$ is proper in $U-R$.
+Choose $R$ representing $(u,v)$ modulo $p^a$. At every place $w$
+where the local value belongs to $U$, its difference from $R$
+lies in $p^a P(L_w)$. Consequently over a completion of $L_0$
+above $w$ this difference lies in $\operatorname{Exc}_a(P,U-R)$
+by \cite[Corollary~5.4]{Creutz}.
+
+For the latter implication one can also use the jet definition
+directly \cite[Definition~2.2 and \S3.1]{Rossler}. In the completion
+$\ol{\F}_p((t))$ choose a uniformizer $t$ from $L_0$. It is a
+separating parameter. The two maps from $L_0$ given by inclusion and
+substitution $t\mapsto t+T$ in Laurent series, modulo $T^{a+1}$,
+identify the order-$a$ neighborhood of the generic diagonal after
+scalar extension on the first factor with the truncated polynomial
+ring over this completion. Indeed the difference of the two
+parameters generates the diagonal ideal there. Substituting in a
+point of $U-R$ gives its jet, and substituting in a division point
+shows that the jet is a $p^a$-multiple in the ambient jet group.
+Projection to order zero gives the asserted inclusion.
+
+Thus we can replace $U$ by the translate back of this proper
+exceptional locus. Its equations descend to a finite constant
+extension of $L$, and the inclusion holds for every prolongation
+of every place in question. Repeating by dimension leaves a finite
+collection of geometrically integral components each admitting a
+translate with dense torsion.
+
+Work over $\ol L$ on one such component $U$. Its reduced connected
+translation stabilizer is a product $H_B\times H_C$ of abelian
+subvarieties in $B$ and $C$. Indeed these two factors have no common
+geometric simple isogeny factor, and each simple summand of the
+stabilizer up to isogeny therefore maps into only one factor.
+By \cite[Theorem~3.6(b)]{PinkRossler} the image of $U$ modulo this
+stabilizer is a translate of the image of a constant subvariety
+under a homomorphism from a constant semiabelian variety. Its projection
+to $C/H_C$ is a point, since the torus maps trivially and the remaining
+constant abelian quotient also maps trivially. Stability by $H_C$
+now gives $U=Y\times(c+H_C)$ with $Y$ the reduced projection to $B$.
+This set-theoretic equality gives equality of reduced subschemes.
+The abelian subvariety $H_C$ is defined over a finite separable extension
+by the lemmas following \cite[Proposition~12.1]{MilneAV}. We can choose
+$c$ as the projection of a separable point of the smooth locus of $U$.
+The projection $Y$ descends as the scheme-theoretic image. This gives
+the asserted products over a common finite Galois extension.
+\end{proof}
+
+\subsection{Proof of the closure theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+There is a surjection $\phi:B\times C\to A$ over $K$ with $B,C$
+as in Lemma~\ref{lem:productcover}. To construct it, choose finitely
+many homomorphisms from constant abelian varieties over $\ol K$ to
+$A_{\ol K}$ whose images have sum of maximal dimension. They descend
+to a common finite Galois extension, by applying separable descent for
+abelian subvarieties to their graphs
+\cite[lemmas following Proposition~12.1]{MilneAV}. Take $B$ to be
+the Weil restriction of the product of the sources. It becomes a
+product of constant abelian varieties over the splitting field.
+Summing the conjugate maps gives a homomorphism $B\to A$ over $K$.
+Its image is the maximal sum. Take $C$ complementary to it over $K$
+by \cite[Proposition~12.1]{MilneAV}. Maximality makes $C$
+geometrically traceless. (If $A_{\ol K}$ admits no nonzero homomorphism
+from a constant abelian variety, take $B=0$ and $C=A$.)
+
+There are a homomorphism $\rho:A\to B\times C$ and $m>0$ with
+$\phi\rho=[m]$, by taking a complement to the reduced identity
+component of the kernel and inverting the resulting isogeny up to
+a multiple \cite[\S8 and Proposition~12.1 with its lemmas]{MilneAV}.
+Write $x=a+m z$ with $a\in A(K)$ and $z\in\wh{A(K)}$. Set
+$(u,v)=\rho z$ and $W=\phi^{-1}(X-a)$. Then $(u,v)$ lies locally on
+$W$ with the given proportions.
+
+Use Lemma~\ref{lem:productcover} and its field $L$. Write
+$\pi_i:C_L\to C_L/H_i$ for the quotient maps. Call an index $i$
+good if
+\[
+       \pi_i v=\pi_i c_i \quad\text{in }\wh{(C_L/H_i)(L)}.
+\]
+For all other indices apply Lemma~\ref{lem:avoidance} simultaneously
+to the differences $\pi_i v-\pi_i c_i$, embedding each target into
+their product. Along the divisible sequence over $L$, a positive
+proportion of geometric points avoid all these other cosets. The
+proportion lying on $W$ tends to one. Thus one good index $i$ has
+$u$ lying locally on $Y_i$ for a positive proportion along a
+subsequence. Proposition~\ref{prop:constant} approximates $u$ by
+points of $B(K)$ lying in $Y_i$ over $L$.
+
+For this same index consider the homomorphism of finitely generated
+abelian groups $C(K)\to (C_L/H_i)(L)$ induced by $\pi_i$. The rational
+point $\pi_i c_i$ is in its image, since its class in the cokernel
+vanishes in the completion and the cokernel is residually finite.
+Subtracting any rational lift from $v$ leaves an element of the completed
+kernel by exactness of completion. Thus $v$ is approximated by points
+of $C(K)$ in $c_i+H_i$. Pair the approximations in the two factors
+and apply $a+\phi$. The resulting $K$-points belong to $X$ and
+converge to $x$, as required.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Creutz}
+B.~Creutz, \emph{Adelic Mordell--Lang and the Brauer--Manin obstruction},
+2026, \href{https://arxiv.org/abs/2510.25931v2}{arXiv:2510.25931v2}
+
+\bibitem{Gabber}
+A.~J. de Jong, \emph{A result of Gabber},
+\href{https://www.math.columbia.edu/~dejong/papers/2-gabber.pdf}{author's manuscript}
+
+\bibitem{Goel}
+D.~Goel, \emph{The Brauer--Manin obstruction explains every failure of
+the Hasse principle for curves of genus at least two over global function
+fields}, 2026, \href{https://hexagonmath.org/2612.04116v1}{Hexagon 2612.04116v1}
+and \href{https://doi.org/10.5281/zenodo.25322747}{doi:10.5281/zenodo.25322747}
+
+\bibitem{Milne72}
+J.~S. Milne,
+\emph{Congruence subgroups of abelian varieties},
+Bull. Sci. Math. (2) \textbf{96} (1972), 333--338,
+\href{https://jmilne.org/math/articles/1972b.pdf}{author's copy}
+
+\bibitem{MilneAV}
+J.~S. Milne, \emph{Abelian varieties}, in Arithmetic Geometry, Springer,
+1986, 103--150; revised text (2022) at
+\href{https://www.jmilne.org/math/xnotes/AVs.pdf}{jmilne.org/math/xnotes/AVs.pdf}
+
+\bibitem{MilneJV}
+J.~S. Milne, \emph{Jacobian varieties}, in Arithmetic Geometry, Springer,
+1986, 167--212; revised text (2021) at
+\href{https://www.jmilne.org/math/xnotes/JVs.pdf}{jmilne.org/math/xnotes/JVs.pdf}
+
+\bibitem{Nitsure}
+N.~Nitsure,
+\emph{Construction of Hilbert and Quot schemes},
+in \emph{Fundamental Algebraic Geometry},
+Math. Surveys Monogr. \textbf{123}, Amer. Math. Soc., 2005, 105--137,
+\href{https://arxiv.org/abs/math/0504590}{arXiv:math/0504590}
+
+\bibitem{Div}
+OpenAI, \emph{The Tate conjecture for divisors in positive characteristic},
+preprint, December 19, 2026,
+\href{https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf}{PDF}
+
+\bibitem{PinkRossler}
+R.~Pink and D.~R\"ossler,
+\emph{On $\psi$-invariant subvarieties of semiabelian varieties and the Manin--Mumford conjecture},
+J. Algebraic Geom. \textbf{13} (2004), 771--798,
+\href{https://people.math.ethz.ch/~pink/ftp/PR2.pdf}{author's preprint}
+
+\bibitem{PV}
+B.~Poonen and J.~F. Voloch, \emph{The Brauer--Manin obstruction for
+subvarieties of abelian varieties over function fields},
+\href{https://doi.org/10.4007/annals.2010.171.511}{Ann. of Math. (2) \textbf{171} (2010), 511--532}
+
+\bibitem{Rossler}
+D.~R\"ossler,
+\emph{On the Manin--Mumford and Mordell--Lang conjectures in positive characteristic},
+Algebra Number Theory \textbf{7} (2013), 2039--2057,
+\href{https://arxiv.org/abs/1104.4311v3}{arXiv:1104.4311v3}
+
+\end{thebibliography}
+
+\end{document}
