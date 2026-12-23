@@ -1,18 +1,18 @@
 # The Poonen–Voloch (2010) Conjecture Proven over Global Function Fields
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
-**Version:** v3
+**Version:** v4
 **Permanent record:** https://mathpreprints.org/ZERMA.CYQMC
-**Zenodo DOI (v3):** https://doi.org/10.5281/zenodo.25529795
+**Zenodo DOI (v4):** https://doi.org/10.5281/zenodo.25549020
 **Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25454767
 **Hexagon preprint:** https://hexagonmath.org/2612.05104
 **Timestamp proofs:** https://github.com/david44hello/paper_poonen-voloch-conjecture-global-function-fields/tree/main/timestamps
 
-[Read the v3 paper](paper/poonen_voloch_conjecture_global_function_fields_v3.pdf) · [v3 LaTeX source](paper/poonen_voloch_conjecture_global_function_fields_v3.tex)
+[Read the v4 paper](paper/poonen_voloch_conjecture_global_function_fields_v4.pdf) · [v4 LaTeX source](paper/poonen_voloch_conjecture_global_function_fields_v4.tex)
 
 ## Abstract
 
-Let K be a global function field with constant field of order q. For every closed subscheme X of a torsor T under an abelian variety over K, we prove that the Brauer-Manin set of X equals the adelic closure of X(K) and is cut out by the Brauer group of T alone. This resolves the Poonen-Voloch conjecture over global function fields, including arbitrary mixtures of constant and varying factors. We also prove a density dichotomy: an adelic point of T orthogonal to its Brauer group either belongs to the closure of X(K) or has at least c q^n / n places of degree n where it misses X, for every sufficiently large multiple n of some positive integer d, with c > 0. Thus exact local membership on a set of places of upper Dirichlet density one suffices. For a constant ambient abelian variety, even a positive proportion along a sequence of degrees eventually divisible by every positive integer suffices. We interpolate maps from curves to higher-dimensional subvarieties over finite fields using Frobenius differences and descend the resulting maps by a degree bound. The adelic closure theorem is independent of Tate-Shafarevich finiteness, which is used only to pass to the Brauer-Manin statement.
+Let K be a global function field with constant field of order q. For every closed subscheme X of a torsor T under an abelian variety over K, we prove that the Brauer-Manin set of X equals the adelic closure of X(K) and is cut out by Br T alone. This settles the Poonen-Voloch conjecture over global function fields, including mixtures of constant and varying factors. We also prove a density dichotomy: every point of T(A_K)^{Br T} outside the closure of X(K) misses X(K_v) at >= c q^n / n places v of degree n, for some c > 0, d >= 1, and all large multiples n of d. Thus local membership on a set of places of upper Dirichlet density one suffices. For a constant ambient variety, a positive proportion of degree-n places along a sequence eventually divisible by every positive integer suffices. Tate-Shafarevich finiteness enters only in passing to the Brauer-Manin set.
 
 ## Lean 4 Verification
 
