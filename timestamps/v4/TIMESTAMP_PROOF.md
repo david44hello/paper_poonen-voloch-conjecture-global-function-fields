@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 02:04:11 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `3495912cd2d12bff859366e177784b53240d3e21d88a4ad596e7593f2ffb3851`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 02:04:05 UTC** (signed by DigiCert, serial `0x65EAA1C24F139473A95B53DFC7BE0BCC`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 02:04 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981263 at 2026-12-23 02:36:44 UTC** (block hash `000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `3495912cd2d12bff859366e177784b53240d3e21d88a4ad596e7593f2ffb3851`) at **`2026-12-23 02:04:05 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `poonen_voloch_conjecture_global_function_fields_v4.pdf.tsr` certifies `poonen_voloch_conjecture_global_function_fields_v4.pdf` (SHA-256 `961d58c36899d1945a8c073b6fc5d2c07d4b7e1f3277c2afcc5d59c8a41d14c0`) at **`2026-12-23 02:04:05 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `3495912cd2d12bff859366e177784b53240d3e21d88a4ad596e7593f2ffb3851`) — **Pending Bitcoin confirmation — submitted 2026-12-23 02:04 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `poonen_voloch_conjecture_global_function_fields_v4.pdf.ots` certifies `poonen_voloch_conjecture_global_function_fields_v4.pdf` (SHA-256 `961d58c36899d1945a8c073b6fc5d2c07d4b7e1f3277c2afcc5d59c8a41d14c0`) — **Pending Bitcoin confirmation — submitted 2026-12-23 02:04 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `3495912cd2d12bff859366e177784b53240d3e21d88a4ad596e7593f2ffb3851`) — **Confirmed in Bitcoin block #981263 at `2026-12-23 02:36:44 UTC`** (block `000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a`).
+- **OpenTimestamps (`.ots`):** `poonen_voloch_conjecture_global_function_fields_v4.pdf.ots` certifies `poonen_voloch_conjecture_global_function_fields_v4.pdf` (SHA-256 `961d58c36899d1945a8c073b6fc5d2c07d4b7e1f3277c2afcc5d59c8a41d14c0`) — **Confirmed in Bitcoin block #981263 at `2026-12-23 02:36:44 UTC`** (block `000000000000000000020f68411ecfa154186562c617ce69ddf668625cb2da2a`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25549020
